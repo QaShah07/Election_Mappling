@@ -16,11 +16,11 @@ const AlertNotification: React.FC<AlertNotificationProps> = ({ alert, onDismiss 
         </div>
         <div className="ml-3 flex-1">
           <h4 className="text-sm font-medium text-red-800">
-            Booth {alert.boothNumber} Vote Mismatch
+            Booth {alert.booth_number} Vote Mismatch
           </h4>
           <p className="text-sm text-red-700 mt-1">
-            Difference of {Math.abs(alert.difference)} votes between image ({alert.imageVotes}) 
-            and manual entry ({alert.manualVotes}). Please contact {alert.name} at {alert.contact}.
+            Difference of {Math.abs(alert.difference)} votes between image ({alert.image_votes}) 
+            and manual entry ({alert.manual_votes}). Please contact {alert.name} at {alert.contact}.
           </p>
           <p className="text-xs text-red-600 mt-1">
             {new Date(alert.timestamp).toLocaleString()}

@@ -47,7 +47,7 @@ const Dashboard: React.FC = () => {
 
   // Calculate stats safely
   const unresolvedAlerts = alerts.filter(alert => !alert.resolved);
-  const totalVotes = boothData.reduce((sum, booth) => sum + (booth.manualVoteCount || 0), 0);
+  const totalVotes = boothData.reduce((sum, booth) => sum + (booth.manual_vote_count || 0), 0);
   const totalBooths = boothData.length;
   const resolvedAlerts = alerts.filter(alert => alert.resolved);
 

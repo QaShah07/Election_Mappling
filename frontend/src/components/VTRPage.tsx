@@ -25,7 +25,7 @@ const VTRPage: React.FC = () => {
   const fetchAvailableBooths = async () => {
     try {
       const booths = await votingAPI.getBoothData();
-      setAvailableBooths(booths.map(booth => booth.boothNumber).sort((a, b) => a - b));
+      setAvailableBooths(booths.map(booth => booth.booth_number).sort((a, b) => a - b));
     } catch (error) {
       console.error('Error fetching booth numbers:', error);
     }
@@ -44,8 +44,8 @@ const VTRPage: React.FC = () => {
   };
 
   const calculateStats = (data: BoothData): VTRStats => {
-    const totalVotes = data.manualVoteCount;
-    const totalEligible = data.totalEligibleVoters;
+    const totalVotes = data.manual_vote_count;
+    const totalEligible = data.total_eligible_voters;
     const currentVoters = totalVotes;
     const remainingVoters = Math.max(0, totalEligible - totalVotes);
 
@@ -141,7 +141,7 @@ const VTRPage: React.FC = () => {
                 {/* Booth Information */}
                 <div className="bg-white rounded-lg shadow-sm p-6">
                   <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                    Booth {boothData.boothNumber} Details
+                    Booth {boothData.booth_number} Details
                   </h2>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -266,11 +266,11 @@ const VTRPage: React.FC = () => {
                     </div>
                     <div>
                       <span className="font-medium text-gray-700">Total Eligible Voters:</span>
-                      <span className="ml-2 text-gray-600">{boothData.totalEligibleVoters.toLocaleString()}</span>
+                      <span className="ml-2 text-gray-600">{boothData.total_eligible_voters.toLocaleString()}</span>
                     </div>
                     <div>
                       <span className="font-medium text-gray-700">Manual Vote Count:</span>
-                      <span className="ml-2 text-gray-600">{boothData.manualVoteCount.toLocaleString()}</span>
+                      <span className="ml-2 text-gray-600">{boothData.manual_vote_count.toLocaleString()}</span>
                     </div>
                   </div>
                 </div>
