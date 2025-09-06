@@ -1,0 +1,10 @@
+Django
+djangorestframework
+django-cors-headers
+Pillow
+python-decouple
+django-extensions
+requests
+opencv-python
+numpy
+tensorflow
